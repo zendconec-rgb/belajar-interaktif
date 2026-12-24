@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#eff6ff"><title>Matematika Kelas 1 SD — Paket 2</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;color:#26365d;background:linear-gradient(160deg,#e8f3ff,#fff8ed 70%,#f4edff);min-height:100vh}.hero{text-align:center;padding:25px 15px 28px;color:white;background:linear-gradient(120deg,#4387e9,#8b68e9);border-radius:0 0 30px 30px}.hero h1{font-size:clamp(1.45rem,5vw,2.1rem);margin:0}.hero p{margin:7px 0}.back{display:inline-block;color:white;text-decoration:none;font-weight:700;margin-top:9px}.wrap{max-width:720px;margin:20px auto;padding:0 14px 42px}.panel{background:#fff;border:2px solid #e4ebf7;border-radius:25px;padding:19px;box-shadow:0 12px 30px #506a9915}.top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#6d7c99;font-weight:800}.bar{height:11px;background:#e8edf6;border-radius:20px;margin:13px 0 20px;overflow:hidden}.fill{height:100%;width:0;background:linear-gradient(90deg,#39c98b,#78d66b);border-radius:20px;transition:width .35s}.tag{display:inline-block;padding:6px 10px;border-radius:30px;background:#eef4ff;color:#5279c9;font-weight:800;font-size:.78rem}.question{font-size:1.25rem;line-height:1.45;font-weight:900;margin:12px 0 14px}.picture{min-height:110px;display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin:8px 0 16px;padding:12px;border-radius:20px;background:linear-gradient(135deg,#f0f7ff,#fff8e9);font-size:2.8rem}.picture span{display:inline-grid;place-items:center;min-width:48px;min-height:48px}.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}.answer{min-height:54px;padding:12px 10px;border:2px solid #dce8fb;border-radius:16px;background:#f8fbff;color:#26365d;font-size:1rem;text-align:center;font-weight:800;cursor:pointer;transition:transform .15s,background .2s,border .2s}.answer:active{transform:scale(.97)}.answer:disabled{opacity:1}.answer.correct{background:#dcfce9;border-color:#25bd75;color:#176b45;animation:pop .48s ease both}.answer.wrong{background:#ffe7e7;border-color:#f18b8b;color:#a83c3c;animation:shake .35s ease}.feedback{min-height:40px;margin:15px 0 10px;font-weight:850;text-align:center;color:#5273b8}.feedback.good{color:#15965c;animation:pop .45s ease}.feedback.bad{color:#c15a5a}.btn{border:0;border-radius:16px;background:linear-gradient(120deg,#4d86e8,#8669e9);color:white;font-size:1rem;font-weight:900;padding:13px 21px;box-shadow:0 6px 14px #5579cb35;cursor:pointer}.btn:disabled{opacity:.4;box-shadow:none}.center{text-align:center}.hide{display:none}.big{font-size:3.2rem}.small{color:#75839d}.confetti{position:fixed;z-index:5;pointer-events:none;font-size:1.6rem;animation:fall 1.15s ease-out forwards}.result-stars{font-size:2.3rem;letter-spacing:4px;animation:pop .6s ease}.pulse{animation:pulse .5s ease}@keyframes pop{0%{transform:scale(.75);opacity:.4}65%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}@keyframes fall{0%{transform:translateY(-20px) rotate(0);opacity:1}100%{transform:translateY(65vh) rotate(260deg);opacity:0}}@keyframes pulse{50%{transform:scale(1.04)}}footer{text-align:center;color:#75839d;padding:18px;font-size:.85rem}@media(max-width:390px){.answers{grid-template-columns:1fr}.question{font-size:1.15rem}}
+</style></head><body><header class="hero"><h1>🧮 Petualangan Matematika</h1><p>Kelas 1 SD · Paket 2 · 30 Soal Seru</p><a class="back" href="../">← Kembali ke Belajar Interaktif</a></header>
+<main class="wrap"><section class="panel" id="quiz"><div class="top"><span id="count">Soal 1 dari 30</span><span id="score">⭐ 0</span></div><div class="bar"><div class="fill" id="fill"></div></div><span class="tag" id="kind">TANTANGAN ANGKA</span><div class="question" id="question"></div><div class="picture hide" id="picture" aria-label="Ilustrasi soal"></div><div class="answers" id="answers"></div><div class="feedback" id="feedback" aria-live="polite">Pilih jawaban yang menurutmu benar!</div><div class="center"><button class="btn" id="next" disabled>Soal Berikutnya ➜</button></div></section>
+<section class="panel hide center" id="result"><div class="big">🏆🎉</div><h2>Hebat Sekali, Teman Pintar!</h2><p id="final"></p><div class="result-stars" id="stars"></div><p id="message" class="small"></p><button class="btn" onclick="restart()">🔄 Main Lagi</button><p><a href="../">Kembali ke halaman utama</a></p></section></main><footer>💛 Terus berlatih, kamu pasti bisa!</footer>
+<script>
+const data=[
+["Ada berapa apel pada gambar ini?",["3","4","5","6"],1,"gambar","🍎 🍎 🍎 🍎"],
+["2 + 4 = ...",["5","6","7","8"],1,"angka"],
+["Hitung jumlah ikan berikut!",["4","5","6","7"],2,"gambar","🐟 🐟 🐟 🐟 🐟 🐟"],
+["7 - 3 = ...",["3","4","5","6"],1,"angka"],
+["Ada berapa balon?",["3","4","5","6"],2,"gambar","🎈 🎈 🎈 🎈 🎈"],
+["Angka setelah 14 adalah ...",["13","14","15","16"],2,"angka"],
+["Berapakah jumlah bintang pada gambar?",["5","6","7","8"],2,"gambar","⭐ ⭐ ⭐ ⭐ ⭐ ⭐ ⭐"],
+["9 - 5 = ...",["3","4","5","6"],1,"angka"],
+["Bentuk apakah gambar ini?",["Lingkaran","Segitiga","Persegi","Oval"],1,"gambar","🔺"],
+["3 + 5 = ...",["7","8","9","10"],1,"angka"],
+["Ada 3 jeruk. Ibu memberi 2 jeruk lagi. Jadi ada ...",["4","5","6","7"],1,"gambar","🍊 🍊 🍊  ➕  🍊 🍊"],
+["Bilangan yang paling besar adalah ...",["12","9","15","11"],2,"angka"],
+["Hitung jumlah kupu-kupu!",["4","5","6","7"],1,"gambar","🦋 🦋 🦋 🦋 🦋"],
+["10 - 2 = ...",["6","7","8","9"],2,"angka"],
+["Satu sepeda memiliki berapa roda?",["1","2","3","4"],1,"gambar","🚲"],
+["Angka sebelum 20 adalah ...",["18","19","20","21"],1,"angka"],
+["Ada berapa jari pada satu tangan?",["4","5","6","10"],1,"gambar","✋"],
+["6 + 3 = ...",["8","9","10","11"],1,"angka"],
+["Bangun datar yang memiliki 4 sisi sama panjang adalah ...",["Segitiga","Lingkaran","Persegi","Oval"],2,"gambar","🟦"],
+["Ada 8 burung. Terbang 3 ekor. Berapa yang tersisa?",["4","5","6","7"],1,"gambar","🐦 🐦 🐦 🐦 🐦 🐦 🐦 🐦  ➖  🪽 🪽 🪽"],
+["Urutan 11, 12, 13, ... angka berikutnya adalah ...",["14","15","16","17"],0,"angka"],
+["Hitung jumlah pisang!",["4","5","6","7"],2,"gambar","🍌 🍌 🍌 🍌 🍌 🍌"],
+["5 + 5 = ...",["8","9","10","11"],2,"angka"],
+["Mana yang lebih sedikit?",["🍓 🍓 🍓 🍓","🍓 🍓","Sama banyak","Tidak tahu"],1,"gambar","🍓 🍓 🍓 🍓   atau   🍓 🍓"],
+["Bilangan 16 dibaca ...",["Enam","Enam belas","Sepuluh","Enam puluh"],1,"angka"],
+["Ada 4 mobil merah dan 3 mobil biru. Jumlah semuanya ...",["6","7","8","9"],1,"gambar","🚗 🚗 🚗 🚗  +  🚙 🚙 🚙"],
+["Satu puluhan sama dengan ...",["5","8","10","12"],2,"angka"],
+["Berapakah jumlah kaki 2 ekor ayam?",["2","4","6","8"],1,"gambar","🐔 🐔"],
+["13 - 4 = ...",["8","9","10","11"],1,"angka"],
+["Jika punya 6 permen lalu mendapat 4 lagi, jumlahnya ...",["9","10","11","12"],1,"gambar","🍬 🍬 🍬 🍬 🍬 🍬  +  🍬 🍬 🍬 🍬"]
+];
+let i=0,points=0,locked=false;const $=id=>document.getElementById(id);
+function render(){locked=false;$("count").textContent="Soal "+(i+1)+" dari "+data.length;$("score").textContent="⭐ "+points;$("fill").style.width=(i/data.length*100)+"%";$("kind").textContent=data[i][3]==="gambar"?"👀 AMATI GAMBAR":"🔢 TANTANGAN ANGKA";$("question").textContent=data[i][0];const pic=$("picture");if(data[i][4]){pic.classList.remove("hide");pic.textContent=data[i][4]}else{pic.classList.add("hide");pic.textContent=""}$("feedback").className="feedback";$("feedback").textContent="Pilih jawaban yang menurutmu benar!";$("next").disabled=true;$("next").textContent=i===data.length-1?"Lihat Hasil 🏆":"Soal Berikutnya ➜";$("answers").innerHTML="";data[i][1].forEach((a,n)=>{const b=document.createElement("button");b.className="answer";b.textContent=String.fromCharCode(65+n)+". "+a;b.onclick=()=>choose(n);$("answers").appendChild(b)})}
+function celebrate(){const bits=["🎉","⭐","✨","🌟","🎊","💛"];for(let n=0;n<16;n++){const e=document.createElement("span");e.className="confetti";e.textContent=bits[n%bits.length];e.style.left=(Math.random()*96)+"vw";e.style.top=(Math.random()*18)+"vh";e.style.animationDelay=(Math.random()*.2)+"s";document.body.appendChild(e);setTimeout(()=>e.remove(),1500)}}
+function choose(n){if(locked)return;locked=true;const correct=data[i][2];[...$("answers").children].forEach((b,k)=>{b.disabled=true;if(k===correct)b.classList.add("correct");if(k===n&&n!==correct)b.classList.add("wrong")});if(n===correct){points++;$("feedback").className="feedback good";$("feedback").textContent=["🎉 Benar! Luar biasa!","🌟 Tepat sekali! Kamu hebat!","🥳 Hore! Jawabanmu benar!"][points%3];$("score").textContent="⭐ "+points;celebrate()}else{$("feedback").className="feedback bad";$("feedback").textContent="💪 Tidak apa-apa, terus semangat! Jawaban benar ditandai hijau."}$("next").disabled=false}
+$("next").onclick=()=>{if(i<data.length-1){i++;render()}else finish()};
+function finish(){$("quiz").classList.add("hide");$("result").classList.remove("hide");$("final").textContent="Kamu menjawab benar "+points+" dari 30 soal. Nilai: "+Math.round(points/30*100);const stars=points>=27?3:points>=20?2:points>=10?1:0;$("stars").textContent="⭐".repeat(stars)+"☆".repeat(3-stars);$("message").textContent=stars===3?"Sempurna! Kamu bintang kelas!":stars===2?"Hebat! Sedikit lagi menuju tiga bintang!":stars===1?"Bagus! Terus berlatih, ya!":"Terima kasih sudah mencoba. Ayo belajar lagi!";celebrate()}
+function restart(){i=0;points=0;$("result").classList.add("hide");$("quiz").classList.remove("hide");render()}
+render();
+</script></body></html>
